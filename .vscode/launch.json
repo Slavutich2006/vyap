@@ -1,0 +1,30 @@
+{
+    // Настройки запуска Java без расширения "Extension Pack for Java":
+    // F5 компилирует все .java в папке открытого файла и запускает указанный класс.
+    // На Windows вместо "javac"/"java" возьмите "javac.exe"/"java.exe".
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "cppdbg",
+            "request": "launch",
+            "name": "Lab12 (сериализация)",
+            "program": "java",
+            "args": ["Lab12Variant3"],
+            "cwd": "${workspaceFolder}/lab12/variant3",
+            "preLaunchTask": "javac: все .java в папке",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        },
+        {
+            "type": "cppdbg",
+            "request": "launch",
+            "name": "Lab11 (ООП: Shape)",
+            "program": "java",
+            "args": ["Lab11Variant3"],
+            "cwd": "${workspaceFolder}/lab11/variant3",
+            "preLaunchTask": "javac: все .java в папке",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}

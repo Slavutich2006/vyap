@@ -49,6 +49,17 @@ cd lab12/variant3 && javac Lab12Variant3.java && java Lab12Variant3
 > никаких дополнительных флагов кодировки не нужно, потому что текст программ содержит
 > только ASCII-символы, а числа печатаются через `Locale.US` (точка, а не запятая).
 
+## Запуск в VS Code
+
+* **Java-лабы.** Проще всего установить расширение **Extension Pack for Java**, открыть
+  папку `vyap` (`File → Open Folder…`) и нажать ▷ Run в открытом файле лабы.
+  Без расширений: откройте терминал (`Ctrl+~`) и выполните `cd lab12/variant3 && javac Lab12Variant3.java && java Lab12Variant3`.
+  Готовые настройки `.vscode/tasks.json` и `.vscode/launch.json` уже в репозитории:
+  `Ctrl+Shift+B` компилирует все `.java` в папке открытого файла, `F5` запускает лабу.
+  Подробная инструкция — в [README лабы 12](lab12/README.md#запуск-в-vs-code).
+* **Python-лабы.** Нужно расширение **Python**, запуск — ▷ Run в `main.py`
+  или в терминале `python3 lab03/variant3/main.py`.
+
 ## Пояснения
 
 * В каждом `labNN/README.md` есть раздел **«Разбор кода»** — что делает программа,
