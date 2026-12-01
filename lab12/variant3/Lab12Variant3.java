@@ -166,16 +166,22 @@ public class Lab12Variant3 {
                     + ": " + e.getMessage());
         }
 
-        // --- 3. Демонстрация обработки исключения: файла не существует ---
+        // --- 3. Демонстрация обработки исключения (так и задумано) ---
+        // Специально открываем несуществующий файл: программа не должна упасть,
+        // исключение перехватывается, и печатается сообщение о корректной обработке.
+        System.out.println("\n--- Step 3: exception handling demo (this is expected) ---");
+        System.out.println("Trying to read a non-existent file on purpose...");
         try {
             loadProducts(new File("missing.dat"));
         } catch (IOException e) {
             // FileNotFoundException - частный случай IOException.
-            System.out.println("\nError handling check: file missing.dat not found ("
-                    + e.getClass().getSimpleName() + ")");
+            System.out.println("Handled OK: " + e.getClass().getSimpleName()
+                    + " - file missing.dat not found, program continues normally");
         } catch (ClassNotFoundException e) {
-            System.out.println("Class not found: " + e.getMessage());
+            System.out.println("Handled OK: ClassNotFoundException - " + e.getMessage());
         }
+
+        System.out.println("\nDone. Program finished without errors.");
 
         // Удаляем временный файл, если создавали его в каталоге системы.
         if (!file.getName().equals(FILE_NAME)) {

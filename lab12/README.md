@@ -170,10 +170,48 @@ Objects restored from the file:
 Products: 3, total price: 3088.89
 Restored data equals the original? true
 
-Error handling check: file missing.dat not found (FileNotFoundException)
+--- Step 3: exception handling demo (this is expected) ---
+Trying to read a non-existent file on purpose...
+Handled OK: FileNotFoundException - file missing.dat not found, program continues normally
+
+Done. Program finished without errors.
 ```
 
 Размер файла в байтах зависит от версии JDK (обычно 150–250 байт), это нормально.
+
+## Строка про `missing.dat` — это не ошибка
+
+В конце программа специально пытается прочитать несуществующий файл, чтобы
+продемонстрировать обработку исключений (это и есть тема лабораторной). Раньше это
+выглядело пугающе:
+
+```
+Error handling check: file missing.dat not found (FileNotFoundException)
+```
+
+Теперь шаг подписан, чтобы было понятно, что так и задумано:
+
+```
+--- Step 3: exception handling demo (this is expected) ---
+Trying to read a non-existent file on purpose...
+Handled OK: FileNotFoundException - file missing.dat not found, program continues normally
+
+Done. Program finished without errors.
+```
+
+Что здесь происходит по шагам:
+
+1. Вызывается `loadProducts(new File("missing.dat"))` — файла нет.
+2. `new FileInputStream(...)` выбрасывает `FileNotFoundException`
+   (это подкласс `IOException`).
+3. Управление переходит в `catch (IOException e)`: программа **не падает**,
+   а печатает сообщение и продолжает работу.
+4. В конце печатается `Done. Program finished without errors.` — доказательство,
+   что исключение было корректно обработано.
+
+Если убрать этот `try/catch`, приложение завершилось бы с ошибкой
+`Exception in thread "main" java.io.FileNotFoundException: missing.dat`,
+и весь стек-трейс выглядел бы как настоящая авария. Именно этого мы избегаем.
 
 ## Ошибки компиляции и как они читаются
 
