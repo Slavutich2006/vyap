@@ -35,8 +35,10 @@ class Product implements Serializable {
     // Номер версии класса: сверяется при чтении файла, защищает от несовместимых изменений.
     private static final long serialVersionUID = 1L;
 
-    private String name;
-    private double price;
+    // final: поля задаются один раз в конструкторе и дальше не меняются
+    // (так IDE-подсказка "Field name can be final" тоже не появляется).
+    private final String name;
+    private final double price;
 
     public Product(String name, double price) {
         this.name = name;
@@ -82,8 +84,11 @@ public class Lab12Variant3 {
     /**
      * Сохраняет список товаров в файл (сериализация).
      * try-with-resources закрывает поток автоматически даже при исключении.
+     * Методы закрытые (private): используются только внутри класса. Класс Product
+     * не публичный, поэтому публичные методы не должны его показывать наружу -
+     * именно об этом предупреждает IDE (Exporting non-public type).
      */
-    public static void saveProducts(List<Product> products, File file) throws IOException {
+    private static void saveProducts(List<Product> products, File file) throws IOException {
         try (ObjectOutputStream oos =
                      new ObjectOutputStream(new FileOutputStream(file))) {
             oos.writeObject(products);   // сериализуем весь список целиком
@@ -92,7 +97,7 @@ public class Lab12Variant3 {
 
     /** Читает список товаров из файла (десериализация). */
     @SuppressWarnings("unchecked")
-    public static List<Product> loadProducts(File file)
+    private static List<Product> loadProducts(File file)
             throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois =
                      new ObjectInputStream(new FileInputStream(file))) {
