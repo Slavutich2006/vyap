@@ -14,13 +14,23 @@
 |---|---|
 | `variant3/Product.java` | Класс `Product`, реализует `Serializable` |
 | `variant3/Lab12Variant3.java` | Сериализация и десериализация списка товаров |
+| `variant3/Main.java` | **Всё в одном файле** — готовый вариант для онлайн-компилятора |
 
 ## Как собрать и запустить
+
+Локально (два файла, как в задании):
 
 ```bash
 cd lab12/variant3
 javac Product.java Lab12Variant3.java
 java Lab12Variant3
+```
+
+Или одним файлом — удобно для онлайн-компилятора:
+
+```bash
+javac Main.java
+java Main
 ```
 
 После запуска в текущем каталоге появится файл `products.dat` с сериализованными объектами.
@@ -92,20 +102,51 @@ Original list of products:
   Product{name='Mouse', price=39.90}
   Product{name='Monitor', price=549.00}
 
-Objects serialized to products.dat (1234 bytes)
+Objects serialized to products.dat (181 bytes)
 
+Reading objects back...
 Objects restored from the file:
   Product{name='Laptop', price=2499.99}
   Product{name='Mouse', price=39.90}
   Product{name='Monitor', price=549.00}
 
 Products: 3, total price: 3088.89
+Restored data equals the original? true
 
 Error handling check: file missing.dat not found (FileNotFoundException)
 ```
 
-Размер файла в байтах у вас будет другим — он зависит от версии JVM и служебных данных
-сериализации.
+Размер файла в байтах зависит от версии JDK (обычно 150–250 байт), это нормально.
+
+## Если программа обрывается после строки "Objects serialized to ..."
+
+Значит, файл записался, а прочитать его не удалось. В новой версии программы все
+такие случаи перехватываются и печатаются понятным сообщением, например:
+
+```
+Deserialization failed: ClassNotFoundException: Product
+Make sure Product.java is compiled together with Lab12Variant3.java.
+```
+
+Три самые частые причины:
+
+1. **Не хватает класса `Product`.** В онлайн-компиляторе часто одно поле для кода,
+   поэтому просто вставьте файл **`variant3/Main.java`** — в нём оба класса вместе:
+   `Product` объявлен первым и без `public` (публичным может быть только один класс,
+   и его имя должно совпадать с именем файла), а `Main` — публичный.
+   Если компилируете локально, указывайте оба файла: `javac Product.java Lab12Variant3.java`.
+
+2. **Программа запускается из другой папки / из другого класса.** Класс `Product`
+   должен лежать в том же каталоге (без пакетов), что и `Lab12Variant3`.
+
+3. **Каталог только для чтения.** В песочницах онлайн-компиляторов текущий каталог
+   может быть недоступен для записи. Программа это проверяет и автоматически
+   переключается на временный файл из `java.io.tmpdir`, печатая его путь,
+   так что чтение всё равно выполнится.
+
+Дополнительно в коде добавлены маркеры этапов (`Reading objects back...`), сравнение
+восстановленных данных с исходными (`Restored data equals the original? true`)
+и вывод типа исключения — по этому выводу сразу видно, на каком шаге и почему упало.
 
 ## Почему сообщения программы на английском
 

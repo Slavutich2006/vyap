@@ -15,31 +15,54 @@ import java.util.Locale;
  * Сообщения программы намеренно оставлены латиницей: при компиляции не в UTF-8
  * кириллица превращается в "???????". Пояснения - в README.md.
  *
+ * Важно: и Lab12Variant3.java, и Product.java должны находиться в одной папке,
+ * иначе ClassNotFoundException и программа не дойдёт до конца.
+ *
  * Компиляция и запуск:
  *   javac Product.java Lab12Variant3.java
  *   java Lab12Variant3
  */
 public class Lab12Variant3 {
 
-    private static final String FILE_NAME = "products.dat";
+    /**
+     * Основной файл. Если записать в текущий каталог нельзя (read-only файловая
+     * система онлайн-компилятора), программа автоматически переключится на
+     * резервный путь из временного каталога системы.
+     */
+    private static String fileName = "products.dat";
+
+    /** Возвращает файл для записи: сначала пробуем текущий каталог, потом temp. */
+    private static File resolveFile() {
+        File file = new File(fileName);
+        // Проверяем, можно ли вообще писать в текущий каталог.
+        File dir = file.getAbsoluteFile().getParentFile();
+        if (dir != null && dir.exists() && dir.canWrite()) {
+            return file;
+        }
+        File fallback = new File(System.getProperty("java.io.tmpdir"),
+                "products_" + System.currentTimeMillis() + ".dat");
+        System.out.println("Current directory is not writable, using temporary file:");
+        System.out.println("  " + fallback.getAbsolutePath());
+        return fallback;
+    }
 
     /**
      * Сохраняет список товаров в файл (сериализация).
      * try-with-resources закрывает поток автоматически даже при исключении.
      */
-    public static void saveProducts(List<Product> products, String fileName) throws IOException {
+    public static void saveProducts(List<Product> products, File file) throws IOException {
         try (ObjectOutputStream oos =
-                     new ObjectOutputStream(new FileOutputStream(fileName))) {
+                     new ObjectOutputStream(new FileOutputStream(file))) {
             oos.writeObject(products);   // сериализуем весь список целиком
         }
     }
 
     /** Читает список товаров из файла (десериализация). */
     @SuppressWarnings("unchecked")
-    public static List<Product> loadProducts(String fileName)
+    public static List<Product> loadProducts(File file)
             throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois =
-                     new ObjectInputStream(new FileInputStream(fileName))) {
+                     new ObjectInputStream(new FileInputStream(file))) {
             // readObject() возвращает Object, поэтому нужно приведение типа.
             return (List<Product>) ois.readObject();
         }
@@ -56,21 +79,24 @@ public class Lab12Variant3 {
             System.out.println("  " + p);
         }
 
-        // --- Запись объектов в файл ---
+        // --- 1. Запись объектов в файл ---
+        File file = resolveFile();
         try {
-            saveProducts(products, FILE_NAME);
-            File file = new File(FILE_NAME);
+            saveProducts(products, file);
             System.out.printf(Locale.US, "%nObjects serialized to %s (%,d bytes)%n",
-                    FILE_NAME, file.length());
+                    file.getName(), file.length());
         } catch (IOException e) {
-            System.out.println("File write error: " + e.getMessage());
-            return;
+            System.out.println("File write error: " + e.getClass().getSimpleName()
+                    + ": " + e.getMessage());
+            return;   // без записанного файла читать нечего
         }
 
-        // --- Чтение объектов обратно ---
+        // --- 2. Чтение объектов обратно ---
+        System.out.println("\nReading objects back...");
         try {
-            List<Product> restored = loadProducts(FILE_NAME);
-            System.out.println("\nObjects restored from the file:");
+            List<Product> restored = loadProducts(file);
+
+            System.out.println("Objects restored from the file:");
             for (Product p : restored) {
                 System.out.println("  " + p);
             }
@@ -82,22 +108,42 @@ public class Lab12Variant3 {
             }
             System.out.printf(Locale.US, "%nProducts: %d, total price: %.2f%n",
                     restored.size(), total);
-        } catch (IOException e) {
-            System.out.println("File read error: " + e.getMessage());
+
+            // Сравнение по содержимому: должны совпасть названия и цены.
+            boolean same = restored.size() == products.size();
+            if (same) {
+                for (int i = 0; i < products.size(); i++) {
+                    if (!restored.get(i).toString().equals(products.get(i).toString())) {
+                        same = false;
+                        break;
+                    }
+                }
+            }
+            System.out.println("Restored data equals the original? " + same);
         } catch (ClassNotFoundException e) {
             // В файле объект класса, которого нет в программе.
-            System.out.println("Class not found during deserialization: " + e.getMessage());
+            System.out.println("Deserialization failed: " + e.getClass().getSimpleName()
+                    + ": " + e.getMessage());
+            System.out.println("Make sure Product.java is compiled together with Lab12Variant3.java.");
+        } catch (IOException e) {
+            System.out.println("File read error: " + e.getClass().getSimpleName()
+                    + ": " + e.getMessage());
         }
 
-        // --- Демонстрация обработки исключения: файла не существует ---
+        // --- 3. Демонстрация обработки исключения: файла не существует ---
         try {
-            loadProducts("missing.dat");
+            loadProducts(new File("missing.dat"));
         } catch (IOException e) {
             // FileNotFoundException - частный случай IOException.
             System.out.println("\nError handling check: file missing.dat not found ("
                     + e.getClass().getSimpleName() + ")");
         } catch (ClassNotFoundException e) {
             System.out.println("Class not found: " + e.getMessage());
+        }
+
+        // Удаляем временный файл, если создавали его в каталоге системы.
+        if (!file.getName().equals(fileName)) {
+            file.delete();
         }
     }
 }
