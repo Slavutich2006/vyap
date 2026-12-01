@@ -1,21 +1,16 @@
-import java.io.FileDescriptor;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 /*
- * Лабораторная работа №11, вариант 3.
- * Абстрактный класс Shape с абстрактным методом area(),
- * классы Circle и Triangle наследуются от Shape и вычисляют площадь фигуры.
+ * Lab 11, variant 3.
+ * Abstract class Shape with abstract method area(),
+ * classes Circle and Triangle extend Shape and compute the area.
  *
- * Запуск:
- *   javac -encoding UTF-8 Lab11Variant3.java
- *   java -Dfile.encoding=UTF-8 Lab11Variant3
- * или скриптом run.bat / run.sh.
+ * Compile and run:
+ *   javac Lab11Variant3.java
+ *   java Lab11Variant3
  */
 
-/** Абстрактный класс фигуры: задаёт общий контракт для наследников. */
+/** Abstract shape: defines the common contract for all subclasses. */
 abstract class Shape {
     protected final String name;
 
@@ -23,7 +18,7 @@ abstract class Shape {
         this.name = name;
     }
 
-    /** Площадь фигуры — реализуется в каждом наследнике. */
+    /** Area of the shape - implemented by every subclass. */
     public abstract double area();
 
     public String getName() {
@@ -32,18 +27,18 @@ abstract class Shape {
 
     @Override
     public String toString() {
-        return String.format(Locale.US, "%s с площадью %.2f", name, area());
+        return String.format(Locale.US, "%s with area %.2f", name, area());
     }
 }
 
-/** Круг: площадь = π·r². */
+/** Circle: area = pi * r^2. */
 class Circle extends Shape {
     private final double radius;
 
     public Circle(double radius) {
-        super("Круг");
+        super("Circle");
         if (radius <= 0) {
-            throw new IllegalArgumentException("Радиус должен быть положительным");
+            throw new IllegalArgumentException("Radius must be positive");
         }
         this.radius = radius;
     }
@@ -54,19 +49,19 @@ class Circle extends Shape {
     }
 }
 
-/** Треугольник: площадь по формуле Герона. */
+/** Triangle: area by Heron's formula. */
 class Triangle extends Shape {
     private final double a;
     private final double b;
     private final double c;
 
     public Triangle(double a, double b, double c) {
-        super("Треугольник");
+        super("Triangle");
         if (a <= 0 || b <= 0 || c <= 0) {
-            throw new IllegalArgumentException("Стороны должны быть положительными");
+            throw new IllegalArgumentException("Sides must be positive");
         }
         if (a + b <= c || a + c <= b || b + c <= a) {
-            throw new IllegalArgumentException("Треугольник с такими сторонами не существует");
+            throw new IllegalArgumentException("A triangle with such sides does not exist");
         }
         this.a = a;
         this.b = b;
@@ -75,28 +70,13 @@ class Triangle extends Shape {
 
     @Override
     public double area() {
-        double p = (a + b + c) / 2.0; // полупериметр
+        double p = (a + b + c) / 2.0; // semiperimeter
         return Math.sqrt(p * (p - a) * (p - b) * (p - c));
     }
 }
 
 public class Lab11Variant3 {
-
-    /** Принудительный UTF-8 на выводе (см. пояснение в лабораторной №7). */
-    static void setupUtf8Console() {
-        try {
-            System.setOut(new PrintStream(
-                    new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
-            System.setErr(new PrintStream(
-                    new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
-        } catch (Exception e) {
-            System.err.println("Не удалось включить UTF-8: " + e.getMessage());
-        }
-    }
-
     public static void main(String[] args) {
-        setupUtf8Console();
-
         Shape[] shapes = {
                 new Circle(2),
                 new Triangle(3, 4, 5),
@@ -104,9 +84,9 @@ public class Lab11Variant3 {
                 new Triangle(6, 6, 6)
         };
 
-        System.out.println("Площади фигур (полиморфизм через абстрактный класс Shape):");
+        System.out.println("Areas of shapes (polymorphism via abstract class Shape):");
         for (Shape shape : shapes) {
-            System.out.printf(Locale.US, "  %-24s area() = %.4f%n", shape.getName(), shape.area());
+            System.out.printf(Locale.US, "  %-10s area() = %.4f%n", shape.getName(), shape.area());
         }
 
         double total = 0;
@@ -118,14 +98,14 @@ public class Lab11Variant3 {
             }
         }
 
-        System.out.printf(Locale.US, "%nСуммарная площадь: %.4f%n", total);
-        System.out.println("Наибольшая фигура: " + largest);
+        System.out.printf(Locale.US, "%nTotal area: %.4f%n", total);
+        System.out.println("Largest shape: " + largest);
 
-        // Демонстрация обработки ошибки: некорректный треугольник.
+        // Demonstration of error handling: an invalid triangle.
         try {
             new Triangle(1, 2, 10);
         } catch (IllegalArgumentException e) {
-            System.out.println("\nПроверка валидации: " + e.getMessage());
+            System.out.println("\nValidation check: " + e.getMessage());
         }
     }
 }

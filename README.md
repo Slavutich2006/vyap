@@ -34,40 +34,26 @@ python3 lab05/variant3/main.py
 python3 lab06/variant3/main.py
 ```
 
-Java-лабы: **проще всего запускать скриптами** `run.bat` (Windows) или `run.sh` (Linux/macOS),
-они сами подставляют нужную кодировку. Вручную:
+Java-лабы (компилируются любым JDK от 8-й версии, все сообщения программ — на английском):
 
 ```bash
-cd lab07/variant3 && javac -encoding UTF-8 Lab7Variant3.java && java -Dfile.encoding=UTF-8 Lab7Variant3
-cd lab08/variant3 && javac -encoding UTF-8 Lab8Variant3.java && java -Dfile.encoding=UTF-8 Lab8Variant3
-cd lab09/variant3 && javac -encoding UTF-8 Lab9Variant3.java && java -Dfile.encoding=UTF-8 Lab9Variant3
-cd lab10/variant3 && javac -encoding UTF-8 Lab10Variant3.java && java -Dfile.encoding=UTF-8 Lab10Variant3
-cd lab11/variant3 && javac -encoding UTF-8 Lab11Variant3.java && java -Dfile.encoding=UTF-8 Lab11Variant3
-cd lab12/variant3 && javac -encoding UTF-8 Product.java Lab12Variant3.java && java -Dfile.encoding=UTF-8 Lab12Variant3
+cd lab07/variant3 && javac Lab7Variant3.java && java Lab7Variant3
+cd lab08/variant3 && javac Lab8Variant3.java && java Lab8Variant3
+cd lab09/variant3 && javac Lab9Variant3.java && java Lab9Variant3
+cd lab10/variant3 && javac Lab10Variant3.java && java Lab10Variant3
+cd lab11/variant3 && javac Lab11Variant3.java && java Lab11Variant3
+cd lab12/variant3 && javac Product.java Lab12Variant3.java && java Lab12Variant3
 ```
 
-## Проблема `???????` вместо русских букв
-
-Встречается в Java-лабах, если компилировать без указания кодировки: `javac` читает
-исходник в системной кодировке (Windows — `cp1251`/`ASCII`, онлайн-компиляторы — часто `ASCII`)
-и заменяет кириллицу на `?` ещё на этапе компиляции.
-
-Решения:
-
-1. Запускать скриптом `run.bat` / `run.sh` (уже есть в каждой папке `variant3`).
-2. Компилировать с `javac -encoding UTF-8`, запускать с `java -Dfile.encoding=UTF-8`.
-3. В IntelliJ IDEA: `File Encodings → UTF-8` и `Additional command line parameters: -encoding UTF-8`.
-4. В онлайн-компиляторе — переключить `Input encoding` на `UTF-8`; если нельзя,
-   записать русские строки через `\uXXXX` (только ASCII, работает везде).
-
-В коде лаб вывод дополнительно принудительно переводится на UTF-8 (`setupUtf8Console()`),
-а числа печатаются через `Locale.US`, поэтому дробная часть выходит с точкой (`13.20`),
-а не с запятой (`13,20`).
+> В онлайн-компиляторе достаточно вставить содержимое `.java` в редактор и нажать Run:
+> никаких дополнительных флагов кодировки не нужно, потому что текст программ содержит
+> только ASCII-символы, а числа печатаются через `Locale.US` (точка, а не запятая).
 
 ## Проверка
 
 * Все Python-программы запущены и работают (вывод в README соответствует фактическому).
-* Все Java-файлы разобраны синтаксическим парсером без ошибок; для запуска нужен JDK,
-  которого в среде проверки не было, поэтому `.class` в репозиторий не добавлялись.
+* Все Java-файлы разобраны синтаксическим парсером без ошибок, не содержат не-ASCII символов
+  (значит, `???????` в консоли невозможны) и используют только API, доступное в Java 8+
+  (нет `var`, `List.of`, `PrintStream(..., Charset)` и т. п.); `.class` в репозиторий не добавлялись.
 * `.gitignore` исключает байткод (`*.class`), сериализованные файлы (`*.dat`)
   и временные каталоги IDE.

@@ -11,14 +11,13 @@
 | Файл | Назначение |
 |---|---|
 | `variant3/Lab9Variant3.java` | Исходный код программы |
-| `variant3/run.bat`, `variant3/run.sh` | Скрипты запуска с правильной кодировкой |
 
 ## Как собрать и запустить
 
 ```bash
 cd lab09/variant3
-javac -encoding UTF-8 Lab9Variant3.java
-java -Dfile.encoding=UTF-8 Lab9Variant3
+javac Lab9Variant3.java
+java Lab9Variant3
 ```
 
 ## Что демонстрирует программа
@@ -35,10 +34,10 @@ java -Dfile.encoding=UTF-8 Lab9Variant3
 ## Пример работы
 
 ```
-Введите целое неотрицательное число: 5
-Факториал 5! = 120
+Enter a non-negative integer: 5
+Factorial 5! = 120
 
-Проверка на диапазоне значений:
+Check on a range of values:
   0! = 1
   1! = 1
   2! = 2
@@ -50,37 +49,6 @@ java -Dfile.encoding=UTF-8 Lab9Variant3
 Некорректный ввод:
 
 ```
-Введите целое неотрицательное число: abc
-Ошибка: нужно ввести целое число!
+Enter a non-negative integer: abc
+Error: an integer is required!
 ```
-
-## Если в консоли вместо русских букв `???????`
-
-Это не ошибка логики программы. `javac` по умолчанию читает исходник в кодировке системы
-(в Windows часто `cp1251`, в некоторых онлайн-компиляторах — `ASCII`), поэтому кириллица
-превращается в `?` **ещё при компиляции**, и никакая настройка консоли уже не поможет.
-
-Что делать (любой из способов):
-
-1. **Запустить скриптом из этой папки** — он делает всё сам:
-   * Windows: двойной клик по `run.bat`;
-   * Linux/macOS: `./run.sh`.
-2. **Вручную указать кодировку при компиляции и запуске:**
-   ```bash
-   javac -encoding UTF-8 ИмяФайла.java
-   java -Dfile.encoding=UTF-8 ИмяКласса
-   ```
-3. **В IntelliJ IDEA:** `Settings → Editor → File Encodings` → везде `UTF-8`,
-   и `Settings → Build, Execution, Deployment → Compiler → Java Compiler` →
-   `Additional command line parameters: -encoding UTF-8`.
-4. **Онлайн-компилятор:** найдите переключатель кодировки/`Input encoding` и поставьте `UTF-8`.
-   Если такого нет — замените русские строки на Unicode-escape, например вместо
-   `"Группа"` напишите `"\u0413\u0440\u0443\u043f\u043f\u0430"`: такие записи
-   состоят только из ASCII и переживают любую кодировку.
-
-Дополнительно в коде уже сделано:
-
-* вывод принудительно переключается на UTF-8 (`setupUtf8Console()`), поэтому результат
-  не зависит от локали и платформы;
-* числа печатаются через `Locale.US`, поэтому дробная часть выводится с точкой
-  (`13.20`), а не с запятой (`13,20`), как в русской локали.

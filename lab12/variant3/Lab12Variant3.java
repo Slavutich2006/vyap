@@ -1,42 +1,26 @@
 import java.io.File;
-import java.io.FileDescriptor;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /*
- * Лабораторная работа №12, вариант 3.
- * Сериализация объектов Product в файл и последующее чтение обратно.
+ * Lab 12, variant 3.
+ * Serializes Product objects into a file and reads them back.
  *
- * Запуск:
- *   javac -encoding UTF-8 Product.java Lab12Variant3.java
- *   java -Dfile.encoding=UTF-8 Lab12Variant3
- * или скриптом run.bat / run.sh.
+ * Compile and run:
+ *   javac Product.java Lab12Variant3.java
+ *   java Lab12Variant3
  */
 public class Lab12Variant3 {
 
     private static final String FILE_NAME = "products.dat";
 
-    /** Принудительный UTF-8 на выводе (см. пояснение в лабораторной №7). */
-    static void setupUtf8Console() {
-        try {
-            System.setOut(new PrintStream(
-                    new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
-            System.setErr(new PrintStream(
-                    new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
-        } catch (Exception e) {
-            System.err.println("Не удалось включить UTF-8: " + e.getMessage());
-        }
-    }
-
-    /** Сохраняет список товаров в файл (сериализация). */
+    /** Saves the list of products into a file (serialization). */
     public static void saveProducts(List<Product> products, String fileName) throws IOException {
         try (ObjectOutputStream oos =
                      new ObjectOutputStream(new FileOutputStream(fileName))) {
@@ -44,7 +28,7 @@ public class Lab12Variant3 {
         }
     }
 
-    /** Читает список товаров из файла (десериализация). */
+    /** Reads the list of products from a file (deserialization). */
     @SuppressWarnings("unchecked")
     public static List<Product> loadProducts(String fileName)
             throws IOException, ClassNotFoundException {
@@ -55,33 +39,31 @@ public class Lab12Variant3 {
     }
 
     public static void main(String[] args) {
-        setupUtf8Console();
-
         List<Product> products = new ArrayList<>();
-        products.add(new Product("Ноутбук", 2499.99));
-        products.add(new Product("Мышь", 39.90));
-        products.add(new Product("Монитор", 549.00));
+        products.add(new Product("Laptop", 2499.99));
+        products.add(new Product("Mouse", 39.90));
+        products.add(new Product("Monitor", 549.00));
 
-        System.out.println("Исходный список товаров:");
+        System.out.println("Original list of products:");
         for (Product p : products) {
             System.out.println("  " + p);
         }
 
-        // --- Запись объектов в файл ---
+        // --- Writing the objects into the file ---
         try {
             saveProducts(products, FILE_NAME);
             File file = new File(FILE_NAME);
-            System.out.printf(Locale.US, "%nОбъекты сериализованы в файл %s (%,d байт)%n",
+            System.out.printf(Locale.US, "%nObjects serialized to %s (%,d bytes)%n",
                     FILE_NAME, file.length());
         } catch (IOException e) {
-            System.out.println("Ошибка записи файла: " + e.getMessage());
+            System.out.println("File write error: " + e.getMessage());
             return;
         }
 
-        // --- Чтение объектов обратно ---
+        // --- Reading the objects back ---
         try {
             List<Product> restored = loadProducts(FILE_NAME);
-            System.out.println("\nОбъекты восстановлены из файла:");
+            System.out.println("\nObjects restored from the file:");
             for (Product p : restored) {
                 System.out.println("  " + p);
             }
@@ -90,22 +72,22 @@ public class Lab12Variant3 {
             for (Product p : restored) {
                 total += p.getPrice();
             }
-            System.out.printf(Locale.US, "%nВсего товаров: %d, суммарная стоимость: %.2f%n",
+            System.out.printf(Locale.US, "%nProducts: %d, total price: %.2f%n",
                     restored.size(), total);
         } catch (IOException e) {
-            System.out.println("Ошибка чтения файла: " + e.getMessage());
+            System.out.println("File read error: " + e.getMessage());
         } catch (ClassNotFoundException e) {
-            System.out.println("Класс не найден при десериализации: " + e.getMessage());
+            System.out.println("Class not found during deserialization: " + e.getMessage());
         }
 
-        // --- Демонстрация обработки исключения при чтении несуществующего файла ---
+        // --- Exception handling for a file that does not exist ---
         try {
             loadProducts("missing.dat");
         } catch (IOException e) {
-            System.out.println("\nПроверка обработки ошибки: файл missing.dat не найден ("
+            System.out.println("\nError handling check: file missing.dat not found ("
                     + e.getClass().getSimpleName() + ")");
         } catch (ClassNotFoundException e) {
-            System.out.println("Класс не найден: " + e.getMessage());
+            System.out.println("Class not found: " + e.getMessage());
         }
     }
 }

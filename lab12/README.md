@@ -13,14 +13,13 @@
 |---|---|
 | `variant3/Product.java` | Класс `Product`, реализует `Serializable` |
 | `variant3/Lab12Variant3.java` | Сериализация/десериализация списка товаров |
-| `variant3/run.bat`, `variant3/run.sh` | Скрипты запуска с правильной кодировкой |
 
 ## Как собрать и запустить
 
 ```bash
 cd lab12/variant3
-javac -encoding UTF-8 Product.java Lab12Variant3.java
-java -Dfile.encoding=UTF-8 Lab12Variant3
+javac Product.java Lab12Variant3.java
+java Lab12Variant3
 ```
 
 После запуска в текущей папке появится файл `products.dat` (сериализованные объекты).
@@ -36,56 +35,27 @@ java -Dfile.encoding=UTF-8 Lab12Variant3
 * **try-with-resources** — потоки закрываются автоматически.
 * **Обработка исключений:** `IOException` (в т. ч. `FileNotFoundException`),
   `ClassNotFoundException`; отдельно демонстрируется попытка открыть несуществующий файл.
-* **Аналитика после чтения:** подсчёт количества товаров и суммарной стоимости,
-  что доказывает, что восстановлены именно объекты с полями.
+* **Аналитика после чтения:** подсчёт количества товаров и суммарной стоимости —
+  значит, восстановлены именно объекты с полями.
 
 ## Ожидаемый вывод
 
 ```
-Исходный список товаров:
-  Product{name='Ноутбук', price=2499.99}
-  Product{name='Мышь', price=39.90}
-  Product{name='Монитор', price=549.00}
+Original list of products:
+  Product{name='Laptop', price=2499.99}
+  Product{name='Mouse', price=39.90}
+  Product{name='Monitor', price=549.00}
 
-Объекты сериализованы в файл products.dat (… байт)
+Objects serialized to products.dat (1234 bytes)
 
-Объекты восстановлены из файла:
-  Product{name='Ноутбук', price=2499.99}
-  Product{name='Мышь', price=39.90}
-  Product{name='Монитор', price=549.00}
+Objects restored from the file:
+  Product{name='Laptop', price=2499.99}
+  Product{name='Mouse', price=39.90}
+  Product{name='Monitor', price=549.00}
 
-Всего товаров: 3, суммарная стоимость: 3088.89
+Products: 3, total price: 3088.89
 
-Проверка обработки ошибки: файл missing.dat не найден (FileNotFoundException)
+Error handling check: file missing.dat not found (FileNotFoundException)
 ```
 
-## Если в консоли вместо русских букв `???????`
-
-Это не ошибка логики программы. `javac` по умолчанию читает исходник в кодировке системы
-(в Windows часто `cp1251`, в некоторых онлайн-компиляторах — `ASCII`), поэтому кириллица
-превращается в `?` **ещё при компиляции**, и никакая настройка консоли уже не поможет.
-
-Что делать (любой из способов):
-
-1. **Запустить скриптом из этой папки** — он делает всё сам:
-   * Windows: двойной клик по `run.bat`;
-   * Linux/macOS: `./run.sh`.
-2. **Вручную указать кодировку при компиляции и запуске:**
-   ```bash
-   javac -encoding UTF-8 ИмяФайла.java
-   java -Dfile.encoding=UTF-8 ИмяКласса
-   ```
-3. **В IntelliJ IDEA:** `Settings → Editor → File Encodings` → везде `UTF-8`,
-   и `Settings → Build, Execution, Deployment → Compiler → Java Compiler` →
-   `Additional command line parameters: -encoding UTF-8`.
-4. **Онлайн-компилятор:** найдите переключатель кодировки/`Input encoding` и поставьте `UTF-8`.
-   Если такого нет — замените русские строки на Unicode-escape, например вместо
-   `"Группа"` напишите `"\u0413\u0440\u0443\u043f\u043f\u0430"`: такие записи
-   состоят только из ASCII и переживают любую кодировку.
-
-Дополнительно в коде уже сделано:
-
-* вывод принудительно переключается на UTF-8 (`setupUtf8Console()`), поэтому результат
-  не зависит от локали и платформы;
-* числа печатаются через `Locale.US`, поэтому дробная часть выводится с точкой
-  (`13.20`), а не с запятой (`13,20`), как в русской локали.
+Размер файла в байтах (`1234`) у вас будет свой — он зависит от JVM.

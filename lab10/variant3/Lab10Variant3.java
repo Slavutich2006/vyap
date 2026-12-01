@@ -1,74 +1,55 @@
-import java.io.FileDescriptor;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 /*
- * Лабораторная работа №10, вариант 3.
- * ArrayList для хранения списка городов: добавляем несколько городов,
- * выводим весь список, удаляем один элемент и снова выводим список.
+ * Lab 10, variant 3.
+ * ArrayList of cities: add several cities, print the whole list,
+ * remove one element and print the list again.
  *
- * Запуск:
- *   javac -encoding UTF-8 Lab10Variant3.java
- *   java -Dfile.encoding=UTF-8 Lab10Variant3
- * или скриптом run.bat / run.sh.
+ * Compile and run:
+ *   javac Lab10Variant3.java
+ *   java Lab10Variant3
  */
 public class Lab10Variant3 {
 
-    /** Принудительный UTF-8 на выводе (см. пояснение в лабораторной №7). */
-    static void setupUtf8Console() {
-        try {
-            System.setOut(new PrintStream(
-                    new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
-            System.setErr(new PrintStream(
-                    new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
-        } catch (Exception e) {
-            System.err.println("Не удалось включить UTF-8: " + e.getMessage());
-        }
-    }
-
     private static void printCities(String title, List<String> cities) {
-        System.out.println(title + " (всего " + cities.size() + "):");
+        System.out.println(title + " (total " + cities.size() + "):");
         for (int i = 0; i < cities.size(); i++) {
             System.out.println("  " + (i + 1) + ". " + cities.get(i));
         }
     }
 
     public static void main(String[] args) {
-        setupUtf8Console();
-
         ArrayList<String> cities = new ArrayList<>();
 
-        // 1. Добавление элементов
-        cities.add("Минск");
-        cities.add("Гомель");
-        cities.add("Брест");
-        cities.add("Гродно");
-        cities.add("Витебск");
-        printCities("Список городов", cities);
+        // 1. Adding elements
+        cities.add("Minsk");
+        cities.add("Gomel");
+        cities.add("Brest");
+        cities.add("Grodno");
+        cities.add("Vitebsk");
+        printCities("List of cities", cities);
 
-        // 2. Доступ по индексу и поиск
-        System.out.println("\nПервый элемент: " + cities.get(0));
-        System.out.println("Последний элемент: " + cities.get(cities.size() - 1));
-        System.out.println("Индекс города \"Брест\": " + cities.indexOf("Брест"));
-        System.out.println("Есть ли город \"Могилёв\"? " + cities.contains("Могилёв"));
+        // 2. Access by index and search
+        System.out.println("\nFirst element: " + cities.get(0));
+        System.out.println("Last element: " + cities.get(cities.size() - 1));
+        System.out.println("Index of \"Brest\": " + cities.indexOf("Brest"));
+        System.out.println("Does the list contain \"Mogilev\"? " + cities.contains("Mogilev"));
 
-        // 3. Удаление элемента
-        String removed = cities.remove(2); // удаление по индексу
-        System.out.println("\nУдалён город: " + removed);
-        cities.remove("Гродно");           // удаление по значению
-        printCities("Список после удаления", cities);
+        // 3. Removing elements
+        String removed = cities.remove(2);      // remove by index
+        System.out.println("\nRemoved city: " + removed);
+        cities.remove("Grodno");                // remove by value
+        printCities("List after removal", cities);
 
-        // 4. Сортировка и вставка
+        // 4. Sorting and inserting
         Collections.sort(cities);
-        cities.add(0, "Полоцк");
-        printCities("Отсортированный список с новым городом", cities);
+        cities.add(0, "Polotsk");
+        printCities("Sorted list with a new city", cities);
 
-        // 5. Итоговая статистика
-        System.out.println("\nИтоговый размер списка: " + cities.size());
-        System.out.println("Список целиком: " + cities);
+        // 5. Final statistics
+        System.out.println("\nFinal size of the list: " + cities.size());
+        System.out.println("Whole list: " + cities);
     }
 }

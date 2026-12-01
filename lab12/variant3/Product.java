@@ -2,8 +2,8 @@ import java.io.Serializable;
 import java.util.Locale;
 
 /**
- * Лабораторная работа №12, вариант 3.
- * Класс Product (название, цена), пригодный для сериализации.
+ * Lab 12, variant 3.
+ * Class Product (name, price), suitable for serialization.
  */
 public class Product implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -26,7 +26,7 @@ public class Product implements Serializable {
 
     @Override
     public String toString() {
-        // Locale.US — цена всегда с точкой, независимо от локали системы.
+        // Locale.US keeps the decimal point, whatever the system locale is.
         return String.format(Locale.US, "Product{name='%s', price=%.2f}", name, price);
     }
 }
