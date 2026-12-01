@@ -1,0 +1,18 @@
+# Байткод и артефакты Java
+*.class
+*.jar
+*.dat
+
+# Результаты работы программ
+lab05/variant3/user.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+out/
