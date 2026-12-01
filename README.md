@@ -1,0 +1,54 @@
+# Лабораторные работы по программированию — вариант 3
+
+В репозитории — выполненные индивидуальные задания (вариант 3) по всем десяти
+лабораторным работам. Исходные методички лежат в корне в виде `.docx`.
+
+| Лаба | Тема | Язык | Задание варианта 3 | Файлы |
+|---|---|---|---|---|
+| [3](lab03/README.md) | Условия, циклы, функции | Python | Таблица умножения для введённого числа через `print_table(number)` | `lab03/variant3/main.py` |
+| [4](lab04/README.md) | Классы, наследование, полиморфизм | Python | `Shape` → `Circle`, `Square`, полиморфный `area()` | `lab04/variant3/main.py` |
+| [5](lab05/README.md) | Исключения, файлы, JSON | Python | Сохранение и чтение данных пользователя в JSON | `lab05/variant3/main.py` |
+| [6](lab06/README.md) | Списки, словари, множества, regex | Python | Множество уникальных слов из списка строк | `lab06/variant3/main.py` |
+| [7](lab07/README.md) | JDK, IDE, первая программа | Java | Три строки: группа, имя, любимый предмет | `lab07/variant3/Lab7Variant3.java` |
+| [8](lab08/README.md) | Примитивные и ссылочные типы | Java | Массив из 5 чисел: сумма и среднее | `lab08/variant3/Lab8Variant3.java` |
+| [9](lab09/README.md) | Условия, циклы, методы | Java | `factorial(int n)` через `while` | `lab09/variant3/Lab9Variant3.java` |
+| [10](lab10/README.md) | Массивы, ArrayList/HashSet/HashMap | Java | `ArrayList` городов: добавить, вывести, удалить | `lab10/variant3/Lab10Variant3.java` |
+| [11](lab11/README.md) | ООП, интерфейсы, абстрактные классы | Java | Абстрактный `Shape` → `Circle`, `Triangle` | `lab11/variant3/Lab11Variant3.java` |
+| [12](lab12/README.md) | Исключения, файлы, сериализация | Java | `Product` + сериализация в файл и обратно | `lab12/variant3/Product.java`, `lab12/variant3/Lab12Variant3.java` |
+
+В каждой папке `labNN/README.md` — пояснения по коду, команды запуска и ожидаемый вывод.
+
+## Требования
+
+* **Python 3.8+** (используется только стандартная библиотека: `json`, `re`, `math`, `os`).
+* **JDK 17+** для лабораторных 7–12 (`javac` и `java` в `PATH`).
+
+## Быстрый запуск
+
+Python-лабы:
+
+```bash
+python3 lab03/variant3/main.py
+python3 lab04/variant3/main.py
+python3 lab05/variant3/main.py
+python3 lab06/variant3/main.py
+```
+
+Java-лабы (каждая — отдельный, независимый каталог):
+
+```bash
+cd lab07/variant3 && javac Lab7Variant3.java  && java Lab7Variant3
+cd lab08/variant3 && javac Lab8Variant3.java  && java Lab8Variant3
+cd lab09/variant3 && javac Lab9Variant3.java  && java Lab9Variant3
+cd lab10/variant3 && javac Lab10Variant3.java && java Lab10Variant3
+cd lab11/variant3 && javac Lab11Variant3.java && java Lab11Variant3
+cd lab12/variant3 && javac Product.java Lab12Variant3.java && java Lab12Variant3
+```
+
+## Проверка
+
+* Все Python-программы запущены и работают (вывод в README соответствует фактическому).
+* Все Java-файлы разобраны синтаксическим парсером без ошибок; для запуска нужен JDK,
+  которого в среде проверки не было, поэтому `.class` в репозиторий не добавлялись.
+* `.gitignore` исключает байткод (`*.class`), сериализованные файлы (`*.dat`)
+  и временные каталоги IDE.
