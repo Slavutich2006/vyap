@@ -4,6 +4,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -12,29 +13,61 @@ import java.util.Locale;
  * Лабораторная работа №12, вариант 3.
  * Сериализация объектов Product в файл и последующее чтение обратно.
  *
+ * Оба класса находятся в ЭТОМ одном файле, поэтому программа компилируется
+ * и в IDE, и в любом онлайн-компиляторе: достаточно открыть только этот файл.
+ * Правило Java: публичным (public) может быть только один класс, и его имя
+ * должно совпадать с именем файла, поэтому класс Product объявлен без public.
+ *
  * Сообщения программы намеренно оставлены латиницей: при компиляции не в UTF-8
  * кириллица превращается в "???????". Пояснения - в README.md.
  *
- * Важно: и Lab12Variant3.java, и Product.java должны находиться в одной папке,
- * иначе ClassNotFoundException и программа не дойдёт до конца.
- *
  * Компиляция и запуск:
- *   javac Product.java Lab12Variant3.java
+ *   javac Lab12Variant3.java
  *   java Lab12Variant3
  */
+
+/**
+ * Товар: название и цена.
+ * Serializable - маркерный интерфейс: в нём нет методов, он лишь разрешает
+ * записывать объект в поток байт. Без него будет NotSerializableException.
+ */
+class Product implements Serializable {
+    // Номер версии класса: сверяется при чтении файла, защищает от несовместимых изменений.
+    private static final long serialVersionUID = 1L;
+
+    private String name;
+    private double price;
+
+    public Product(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    @Override
+    public String toString() {
+        // Locale.US: цена всегда с точкой, независимо от локали системы.
+        return String.format(Locale.US, "Product{name='%s', price=%.2f}", name, price);
+    }
+}
+
 public class Lab12Variant3 {
 
-    /**
-     * Основной файл. Если записать в текущий каталог нельзя (read-only файловая
-     * система онлайн-компилятора), программа автоматически переключится на
-     * резервный путь из временного каталога системы.
-     */
-    private static String fileName = "products.dat";
+    private static final String FILE_NAME = "products.dat";
 
-    /** Возвращает файл для записи: сначала пробуем текущий каталог, потом temp. */
+    /**
+     * Возвращает файл для записи. Если писать в текущий каталог нельзя
+     * (бывает в песочницах онлайн-компиляторов), берём временный каталог системы.
+     */
     private static File resolveFile() {
-        File file = new File(fileName);
-        // Проверяем, можно ли вообще писать в текущий каталог.
+        File file = new File(FILE_NAME);
         File dir = file.getAbsoluteFile().getParentFile();
         if (dir != null && dir.exists() && dir.canWrite()) {
             return file;
@@ -109,7 +142,7 @@ public class Lab12Variant3 {
             System.out.printf(Locale.US, "%nProducts: %d, total price: %.2f%n",
                     restored.size(), total);
 
-            // Сравнение по содержимому: должны совпасть названия и цены.
+            // Сравнение восстановленных данных с исходными.
             boolean same = restored.size() == products.size();
             if (same) {
                 for (int i = 0; i < products.size(); i++) {
@@ -121,10 +154,8 @@ public class Lab12Variant3 {
             }
             System.out.println("Restored data equals the original? " + same);
         } catch (ClassNotFoundException e) {
-            // В файле объект класса, которого нет в программе.
             System.out.println("Deserialization failed: " + e.getClass().getSimpleName()
                     + ": " + e.getMessage());
-            System.out.println("Make sure Product.java is compiled together with Lab12Variant3.java.");
         } catch (IOException e) {
             System.out.println("File read error: " + e.getClass().getSimpleName()
                     + ": " + e.getMessage());
@@ -142,7 +173,7 @@ public class Lab12Variant3 {
         }
 
         // Удаляем временный файл, если создавали его в каталоге системы.
-        if (!file.getName().equals(fileName)) {
+        if (!file.getName().equals(FILE_NAME)) {
             file.delete();
         }
     }

@@ -14,7 +14,7 @@
 | [9](lab09/README.md) | Условия, циклы, методы | Java | `factorial(int n)` через `while` | `lab09/variant3/Lab9Variant3.java` |
 | [10](lab10/README.md) | Массивы, ArrayList/HashSet/HashMap | Java | `ArrayList` городов: добавить, вывести, удалить | `lab10/variant3/Lab10Variant3.java` |
 | [11](lab11/README.md) | ООП, интерфейсы, абстрактные классы | Java | Абстрактный `Shape` → `Circle`, `Triangle` | `lab11/variant3/Lab11Variant3.java` |
-| [12](lab12/README.md) | Исключения, файлы, сериализация | Java | `Product` + сериализация в файл и обратно | `lab12/variant3/Product.java`, `lab12/variant3/Lab12Variant3.java` (+ `Main.java` — всё в одном файле для онлайн-компилятора) |
+| [12](lab12/README.md) | Исключения, файлы, сериализация | Java | `Product` + сериализация в файл и обратно | `lab12/variant3/Lab12Variant3.java` (оба класса в одном файле) |
 
 В каждой папке `labNN/README.md` — пояснения по коду, команды запуска и ожидаемый вывод.
 
@@ -42,7 +42,7 @@ cd lab08/variant3 && javac Lab8Variant3.java && java Lab8Variant3
 cd lab09/variant3 && javac Lab9Variant3.java && java Lab9Variant3
 cd lab10/variant3 && javac Lab10Variant3.java && java Lab10Variant3
 cd lab11/variant3 && javac Lab11Variant3.java && java Lab11Variant3
-cd lab12/variant3 && javac Product.java Lab12Variant3.java && java Lab12Variant3
+cd lab12/variant3 && javac Lab12Variant3.java && java Lab12Variant3
 ```
 
 > В онлайн-компиляторе достаточно вставить содержимое `.java` в редактор и нажать Run:
