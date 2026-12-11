@@ -1,0 +1,37 @@
+{
+    // Компиляция всех .java в папке файла: одна папка = одна программа.
+    // shell: на Windows команда выполняется в cmd, на Linux/macOS - в bash,
+    // поэтому команда javac одинаково работает везде.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "javac: все .java в папке",
+            "type": "shell",
+            "command": "javac",
+            "args": ["-d", ".", "*.java"],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$javac"],
+            "presentation": {
+                "reveal": "silent",
+                "clear": true
+            }
+        },
+        {
+            "label": "java: запустить Lab12",
+            "type": "shell",
+            "command": "java",
+            "args": ["Lab12Variant3"],
+            "options": {
+                "cwd": "${workspaceFolder}/lab12/variant3"
+            },
+            "dependsOn": "javac: все .java в папке",
+            "problemMatcher": []
+        }
+    ]
+}

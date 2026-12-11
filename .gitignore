@@ -1,0 +1,25 @@
+# Байткод и артефакты Java
+*.class
+*.jar
+*.dat
+
+# Результаты работы программ
+lab05/variant3/user.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE
+.idea/
+*.iml
+out/
+
+# VS Code: папка .vscode/ хранится в репозитории (launch.json и tasks.json
+# нужны для запуска лаб по F5), но локальные настройки и байткод не коммитим
+.vscode/*.log
+.vscode/settings.json
+
+# Проект "Замки Беларуси"
+zamki/out/
